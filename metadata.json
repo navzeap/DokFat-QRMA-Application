@@ -1,0 +1,8 @@
+{
+  "name": "DOKFAT Naturopathic Health Services - QRMA Database",
+  "description": "Comprehensive Quantum Resonance Magnetic Analyzer (QRMA) health application database for DOKFAT Naturopathic Health Services, featuring patient queue, live QRMA scanning, health reports, prescriptions, and clinic inventory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

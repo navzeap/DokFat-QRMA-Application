@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Default catch-all rule
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Patients collection
+    match /patients/{patientId} {
+      allow read: if true;
+      allow create: if incoming().name is string && incoming().name.size() > 0 && incoming().name.size() <= 100;
+      allow update: if incoming().name is string && incoming().name.size() > 0 && incoming().name.size() <= 100;
+      allow delete: if true;
+    }
+
+    // Queue Items collection
+    match /queue_items/{queueId} {
+      allow read: if true;
+      allow create: if incoming().patientName is string;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    // QRMA Scans collection
+    match /qrma_scans/{scanId} {
+      allow read: if true;
+      allow create: if incoming().patientName is string;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    // Prescriptions collection
+    match /prescriptions/{rxId} {
+      allow read: if true;
+      allow create: if incoming().patientName is string;
+      allow update: if true;
+      allow delete: if true;
+    }
+  }
+}

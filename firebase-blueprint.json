@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "Patient": {
+      "title": "Patient",
+      "description": "Patient record in DOKFAT Naturopathic Clinic",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "patientCode": { "type": "string", "maxLength": 30 },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "enum": ["Male", "Female"] },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 100 },
+        "registeredDate": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["Active", "Queued", "Completed", "Archived"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "patientCode"]
+    },
+    "QueueItem": {
+      "title": "QueueItem",
+      "description": "Daily patient queue ticket for Dok Fatima clinic",
+      "type": "object",
+      "properties": {
+        "patientName": { "type": "string", "maxLength": 100 },
+        "patientCode": { "type": "string", "maxLength": 30 },
+        "queueNumber": { "type": "string", "maxLength": 20 },
+        "service": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["Waiting", "In Progress", "Completed", "Cancelled"] },
+        "roomOrWaitTime": { "type": "string", "maxLength": 100 },
+        "practitioner": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdTime": { "type": "string", "maxLength": 30 }
+      },
+      "required": ["patientName", "queueNumber", "status"]
+    },
+    "QRMAScan": {
+      "title": "QRMAScan",
+      "description": "Quantum Resonance Magnetic Analysis report",
+      "type": "object",
+      "properties": {
+        "patientName": { "type": "string", "maxLength": 100 },
+        "patientCode": { "type": "string", "maxLength": 30 },
+        "scanDate": { "type": "string", "maxLength": 30 },
+        "operatorName": { "type": "string", "maxLength": 100 },
+        "interpreter": { "type": "string", "maxLength": 100 },
+        "overallHealthScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["Scanned", "Interpreted", "Archived"] },
+        "clinicalNotes": { "type": "string", "maxLength": 2000 }
+      },
+      "required": ["patientName", "scanDate"]
+    },
+    "Prescription": {
+      "title": "Prescription",
+      "description": "Naturopathic formulation & remedy prescription by Dok Fatima",
+      "type": "object",
+      "properties": {
+        "patientName": { "type": "string", "maxLength": 100 },
+        "patientCode": { "type": "string", "maxLength": 30 },
+        "date": { "type": "string", "maxLength": 30 },
+        "doctor": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Active", "Completed", "Cancelled"] },
+        "refillsLeft": { "type": "number" }
+      },
+      "required": ["patientName", "doctor", "status"]
+    }
+  },
+  "firestore": {
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Registered clinic patients collection"
+    },
+    "/queue_items/{queueId}": {
+      "schema": { "$ref": "#/entities/QueueItem" },
+      "description": "Active queue tracking collection"
+    },
+    "/qrma_scans/{scanId}": {
+      "schema": { "$ref": "#/entities/QRMAScan" },
+      "description": "QRMA scan reports collection"
+    },
+    "/prescriptions/{rxId}": {
+      "schema": { "$ref": "#/entities/Prescription" },
+      "description": "Dok Fatima naturopathic prescriptions collection"
+    }
+  }
+}
